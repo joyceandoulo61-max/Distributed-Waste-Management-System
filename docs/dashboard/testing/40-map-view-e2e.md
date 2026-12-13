@@ -1,11 +1,12 @@
-# Feature 40: Map View and Filters — E2E Test Plan
+Feature 40: Map View and Filters — E2E Test Plan
+Author: ANDOULO YADEO JOYCE LUCRECE
+ICTU Matricule:** ICTU20233775
+GitHub: @joyceandoulo61-max
+Feature: 40 — Map View and Filters
+Role: TEST
+Claim: Map View and Filters — E2E Test Plan
 
-**Author:** Joyce Andoulo (Feature 40, TEST)  
-**Suite:** `tests/e2e/dashboard/fe-map/`  
-**Status:** `draft`  
-**Last updated:** 2026-12-13
-
-## 1. Objective
+ 1. Objective
 
 This document defines the end-to-end testing strategy for Feature 40: Map View and Filters.
 
@@ -13,9 +14,9 @@ The objective is to verify that dashboard users can access and interact with the
 
 The tests are designed to establish the expected behaviour before the complete dashboard map implementation is available.
 
-**Important:** The test suite must not assume that unavailable backend services or frontend components are already implemented.
+Important: The test suite must not assume that unavailable backend services or frontend components are already implemented.
 
-## 2. What Is Being Tested
+ 2. What Is Being Tested
 
 The E2E suite will cover the following areas:
 
@@ -32,9 +33,9 @@ The E2E suite will cover the following areas:
 | Filters | Available filters can be selected and their effects verified. |
 | Map states | Loading, empty and error states are handled appropriately. |
 
-## 3. Documented Visual Contracts
+3. Documented Visual Contracts
 
-### 3.1 Waste-volume marker palette
+ 3.1 Waste-volume marker palette
 
 The project README defines the following marker colours:
 
@@ -49,7 +50,7 @@ The project README defines the following marker colours:
 
 These values must be checked against the project's documented palette.
 
-### 3.2 Road-condition styling
+ 3.2 Road-condition styling
 
 | Road condition | Expected visual representation |
 |---|---|
@@ -58,7 +59,7 @@ These values must be checked against the project's documented palette.
 | Unpaved / Dirt track | Dotted 3px brown line (`#6D4C41`) |
 | Impassable / Blocked | Dark-red cross-hatch overlay (`#B71C1C`) |
 
-### 3.3 Legend and accessibility
+ 3.3 Legend and accessibility
 
 The map legend must be visible on every map view.
 
@@ -66,7 +67,7 @@ The visual distinction between waste-volume categories must not rely exclusively
 
 Road conditions must remain distinguishable through line patterns, including in grayscale and for users with colour-vision deficiencies.
 
-## 4. E2E Test Scenarios
+ 4. E2E Test Scenarios
 
 The following scenarios define the initial test coverage. Exact selectors and API contracts must be confirmed against the implemented dashboard.
 
@@ -93,11 +94,11 @@ The following scenarios define the initial test coverage. Exact selectors and AP
 | MAP-019 | Load an empty map result | The interface handles an empty result without crashing. |
 | MAP-020 | Handle a map-service failure | The interface handles an unsuccessful map-data request gracefully. |
 
-**Coverage note:** Scenarios MAP-017 and MAP-018 are provisional. The exact filter types, combinations, defaults and expected API behaviour have not yet been established by an available Feature 40 specification.
+Coverage note: Scenarios MAP-017 and MAP-018 are provisional. The exact filter types, combinations, defaults and expected API behaviour have not yet been established by an available Feature 40 specification.
 
-## 5. Mocked APIs vs Real Stack
+#5. Mocked APIs vs Real Stack
 
-### Mocked API tests
+ Mocked API tests
 
 Mocked API responses should be used for deterministic visual and interaction tests.
 
@@ -111,7 +112,7 @@ The mocked dataset should include:
 
 Mocking allows the suite to verify marker rendering, legend visibility, road styling and error handling without depending on unavailable backend services.
 
-### Real-stack integration
+ Real-stack integration
 
 Real-stack testing should be introduced when the required map services are available.
 
@@ -119,7 +120,7 @@ Feature 40 depends on Feature 24 (Viewport endpoint and cache). Integration test
 
 The suite must not invent endpoint URLs, query parameters, response fields or cache behaviour.
 
-## 6. Test Environment and Execution
+ 6. Test Environment and Execution
 
 **Framework:** Playwright  
 **Runtime:** Node.js  
@@ -139,7 +140,7 @@ Expected environment configuration:
 
 No actual environment variable names are assumed in this document.
 
-## 7. Expected Result Today
+ 7. Expected Result Today
 
 **Current status: `draft`**
 
@@ -156,7 +157,7 @@ At this stage:
 
 Test execution results must be added after the suite has been implemented and run.
 
-## 8. Dependencies
+8. Dependencies
 
 | Dependency | Relationship | Status |
 |---|---|---|
@@ -166,7 +167,7 @@ Test execution results must be added after the suite has been implemented and ru
 | Feature 27 — Clustering | Related to map marker presentation | Implementation contract not verified |
 | Feature 29 — Stale grey rendering | Defines stale-data presentation | Documented stale-data rule available in the project README |
 
-## 9. Known Gaps and Open Questions
+ 9. Known Gaps and Open Questions
 
 The following items require clarification before the E2E suite can be considered complete:
 
@@ -183,7 +184,7 @@ The following items require clarification before the E2E suite can be considered
 
 These questions must be resolved against the implementation or an approved feature specification. They must not be treated as confirmed behaviour.
 
-## 10. Definition of Done
+ 10. Definition of Done
 
 Feature 40 E2E testing can be considered complete when:
 
